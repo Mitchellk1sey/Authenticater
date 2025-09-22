@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authenticator</title>
+</head>
+<body>
+    <h3>login result: </h3>
+    <p id = "loginstatus"></p>
+
+    <script>
+    window.onload = function() {
+        function validateAccess (loginName, loginKey) {
+            let message = "";
+
+            if (loginName === "admin" && loginKey === "secret") {
+                message = "welcome admin";
+            } 
+            else {
+                message = "bad login credentials";
+            }
+
+            console.log(message);
+
+            document.querySelector("#loginstatus").innerText = message; 
+        }
+
+        let inputName = prompt("Enter your login name: ");
+        let inputKey = prompt("Enter your access key: ");
+
+        validateAccess(inputName, inputKey);
+    };
+    </script>
+</body>
+</html>
